@@ -293,17 +293,6 @@ nav a:not([aria-current]):hover {
   background: #ffffff12;
   color: white;
 }
-.vip {
-  margin-left: auto;
-  padding: 1px 6px;
-  font:
-    650 11px/17px 'Segoe UI',
-    sans-serif;
-  letter-spacing: 0.4px;
-  border-radius: 5px;
-  background: #ffc36c29;
-  color: #ffda8c;
-}
 .side-bottom {
   margin-top: auto;
   position: relative;
@@ -375,7 +364,6 @@ main {
 }
 .page-head,
 .page-actions,
-.gold-tag,
 .section-head,
 .section-head h2,
 .quick,
@@ -414,23 +402,6 @@ main {
   background: var(--accent);
   min-width: 17px;
   padding: 0 4px;
-}
-.gold-tag {
-  color: #9e6518;
-  background: #fff1d8;
-  border: 1px solid #f4e1bd;
-  gap: 5px;
-  font-size: 12px;
-  border-radius: 6px;
-  line-height: 23px;
-  padding: 0 8px;
-  font-weight: 600;
-}
-.gold-tag svg {
-  width: 14px;
-  height: 14px;
-  fill: #ecb865;
-  stroke: #ba7a1f;
 }
 .game-nav {
   display: flex;
@@ -496,6 +467,49 @@ main {
 }
 .mobile-only {
   display: none;
+}
+.purpose {
+  margin: 0 0 16px;
+  color: #5c5960;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.game-status {
+  padding: 18px 22px 8px;
+  margin-bottom: 8px;
+}
+.game-status .rec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.game-status h2 {
+  font-size: 17px;
+}
+.game-status .rec-head span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.game-status ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.game-status li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.game-status strong {
+  color: var(--muted);
+  font-weight: 600;
 }
 .overview-title {
   margin: 26px 0 14px;
@@ -783,11 +797,6 @@ body .el-message {
   .main-inner {
     padding: 17px 15px 0;
   }
-  .gold-tag {
-    font-size: 11px;
-    line-height: 20px;
-    padding: 0 5px;
-  }
   .game-nav {
     gap: 18px;
     margin: 0 -15px var(--gap);
@@ -797,6 +806,9 @@ body .el-message {
     min-height: 36px;
     padding: 0 2px 10px;
     font-size: 14px;
+  }
+  .game-status ul {
+    grid-template-columns: 1fr;
   }
   .overview-grid {
     grid-template-columns: 1fr 1fr;
@@ -860,9 +872,6 @@ body .el-message {
   }
   h1 {
     font-size: 19px;
-  }
-  .gold-tag {
-    display: none;
   }
   .page-actions {
     gap: 5px;

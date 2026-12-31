@@ -20,16 +20,16 @@ const emit = defineEmits<{
 }>()
 
 const empty = {
-  account: { icon: Star, title: '还没有收藏', hint: '收藏的号码池和方案会保存在当前浏览器中。' },
+  account: { icon: Star, title: '还没有收藏', hint: '收藏的号码池和试算清单会保存在当前浏览器中。' },
   history: {
     icon: ClipboardCheck,
     title: '还没有核对记录',
-    hint: '生成清单并批量核对后，点击「保存战绩」就能在这里查看记录。',
+    hint: '生成清单并批量核对后，点击「保存核对」就能在这里查看记录。',
   },
   stats: {
     icon: ChartColumn,
-    title: '暂无复盘数据',
-    hint: '核对方案并保存战绩后，这里会统计你录入的红球频次、和值和跨度。',
+    title: '暂无统计',
+    hint: '开奖统计只汇总已收录快照。当前各玩法均未收录，这里不会用示例号码代替历史。',
   },
 }
 
@@ -133,7 +133,7 @@ const draws = computed(() =>
             <dd>{{ format(total.hits) }}</dd>
           </div>
           <div>
-            <dt>记录中奖率</dt>
+            <dt>核对命中比例</dt>
             <dd>{{ percent(total.hits, total.size) }}</dd>
           </div>
         </dl>
@@ -178,7 +178,7 @@ const draws = computed(() =>
           <h2>红球出现频次</h2>
           <span>共录入 {{ format(records.length) }} 次</span>
         </header>
-        <p>仅统计手动核对时录入的开奖号码。同一期开奖结果录入两次，计为两次。</p>
+        <p>仅统计本机核对时录入的号码，与已收录开奖快照分开。同一组号码录入两次，计为两次。</p>
         <ol class="rec-chart" aria-label="各红球在录入记录中的出现次数">
           <li
             v-for="(count, i) in frequency.counts"
@@ -193,7 +193,7 @@ const draws = computed(() =>
       </section>
       <section class="panel rec-section">
         <header class="rec-head">
-          <h2>逐次复盘</h2>
+          <h2>逐次核对</h2>
           <span>指标仅统计红球</span>
         </header>
         <article v-for="r in draws" :key="r.id" class="rec-row rec-draw">

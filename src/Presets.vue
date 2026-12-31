@@ -11,7 +11,7 @@ const presets = ref<PickSet[]>([{ red: [3, 7, 12, 16, 21, 26, 32], blue: [9] }, 
 const names = ['均衡精选', '随机组合']
 </script>
 <template>
-  <section class="presets" aria-label="双色球示例组合">
+  <section class="presets" aria-label="双色球试算示例">
     <article v-for="(p, i) in presets" :key="i" class="preset" :class="{ cool: i === 1 }">
       <PickArt :random="i === 1" />
       <div class="preset-top">

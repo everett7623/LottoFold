@@ -7,13 +7,16 @@ import './assets/styles/other-games.css'
 
 const props = defineProps<{ game: string }>()
 const emit = defineEmits<{ copy: [text: string] }>()
-const basketball = ref(false)
 const matchCount = ref(3)
 const kenoCount = ref(10)
 const amount = ref(15)
 const selected = ref<string[][]>([])
 const rows = ref<string[]>([])
-const isMixed = computed(() => props.game.startsWith('竞彩'))
+const isFootball = computed(() => props.game === '竞彩足球' || props.game === '竞彩足球/篮球')
+const isBasketball = computed(() => props.game === '竞彩篮球')
+const basketballPick = ref(false)
+const basketball = computed(() => isBasketball.value || (props.game === '竞彩足球/篮球' && basketballPick.value))
+const isMixed = computed(() => isFootball.value || isBasketball.value || props.game.startsWith('竞彩'))
 const isSport = computed(() => isMixed.value || props.game === '传统足彩14场')
 const isDigits = computed(() => ['福彩3D', '排列3', '排列5'].includes(props.game))
 const numbers = (n: number) => Array.from({ length: n }, (_, i) => pad(i + 1))
@@ -99,7 +102,7 @@ const shortage = computed(() => {
           </select>
         </label>
         <template v-if="isMixed">
-          <select v-model="basketball" aria-label="比赛项目">
+          <select v-if="game === '竞彩足球/篮球'" v-model="basketballPick" aria-label="比赛项目">
             <option :value="false">竞彩足球</option>
             <option :value="true">竞彩篮球</option>
           </select>

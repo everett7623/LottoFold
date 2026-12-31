@@ -15,7 +15,6 @@ import {
   ChevronRight,
   Star,
   CircleHelp,
-  Crown,
   ArrowRight,
   CircleCheck,
   PanelsTopLeft,
@@ -43,20 +42,22 @@ import ResultList from './ResultList.vue'
 import CheckDraw from './CheckDraw.vue'
 import Records from './Records.vue'
 import Balls from './Balls.vue'
+import { games as registry } from './games/registry'
+import { catalog } from './data/bundled'
 
 const nav = [
-  { id: 'overview', title: '总览与今日方案', icon: LayoutGrid },
-  { id: 'matrix', title: '旋转矩阵缩水', icon: Box },
-  { id: 'conditions', title: '自选条件生成', icon: SlidersHorizontal },
-  { id: 'inspect', title: '反拥挤体检器', icon: ShieldCheck },
-  { id: 'history', title: '战绩与中奖率', icon: TrendingUp },
-  { id: 'stats', title: '数据与复盘', icon: ChartNoAxesColumn },
-  { id: 'account', title: '个人中心', icon: UserRound },
+  { id: 'overview', title: '总览', icon: LayoutGrid },
+  { id: 'matrix', title: '组合试算', icon: Box },
+  { id: 'conditions', title: '条件筛选', icon: SlidersHorizontal },
+  { id: 'inspect', title: '号码形态', icon: ShieldCheck },
+  { id: 'history', title: '我的核对', icon: TrendingUp },
+  { id: 'stats', title: '开奖统计', icon: ChartNoAxesColumn },
+  { id: 'account', title: '本机收藏', icon: UserRound },
 ] as const
 type Page = (typeof nav)[number]['id']
-const games = ['双色球', '大乐透', '快乐8', '福彩3D', '排列3', '排列5', '竞彩足球/篮球', '传统足彩14场']
+const games = registry.map((item) => item.name)
 const { collections, records, find, remove, save, record } = useLibrary()
-const page = ref<Page>('matrix')
+const page = ref<Page>('overview')
 const currentPage = computed(() => nav.find((n) => n.id === page.value)!)
 const game = ref(games[0])
 const mobileMenu = ref(false)
@@ -80,7 +81,7 @@ const lastScore = computed(
 
 function locationPage() {
   const key = location.hash.substring(1)
-  page.value = nav.find((n) => n.id === key)?.id ?? 'matrix'
+  page.value = nav.find((n) => n.id === key)?.id ?? 'overview'
   mobileMenu.value = false
   modal.value = ''
   window.scrollTo(0, 0)
@@ -254,8 +255,7 @@ window.addEventListener('hashchange', locationPage)
             :aria-current="page === item.id ? 'page' : undefined"
             @click.prevent="go(item.id)"
           >
-            <component :is="item.icon" />{{ item.title
-            }}<small v-if="i === 1 || i === 2" class="vip">VIP</small>
+            <component :is="item.icon" />{{ item.title }}
           </a>
         </template>
       </nav>
@@ -276,7 +276,7 @@ window.addEventListener('hashchange', locationPage)
         <button class="profile" @click="go('account')">
           <span class="avatar"><UserRound :size="20" /></span>
           <span
-            ><b>本地用户</b><small><Crown :size="13" /> 本地体验版</small></span
+            ><b>本机记录</b><small>仅保存在当前浏览器</small></span
           >
           <ChevronRight :size="17" />
         </button>
@@ -289,7 +289,6 @@ window.addEventListener('hashchange', locationPage)
             <Menu />
           </button>
           <h1>{{ currentPage.title }}</h1>
-          <span v-if="page === 'matrix' || page === 'conditions'" class="gold-tag"><Crown />VIP 专享</span>
           <div class="page-actions">
             <button class="icon-text" aria-label="使用说明" @click="modal = 'help'">
               <CircleHelp /><span>使用说明</span>
@@ -300,15 +299,28 @@ window.addEventListener('hashchange', locationPage)
             </button>
           </div>
         </header>
-        <div v-if="page === 'matrix'" class="game-nav" role="group" aria-label="彩种">
-          <button v-for="(g, i) in games" :key="g" :aria-pressed="game === g" @click="game = g">
-            {{ i === 6 ? '竞彩足/篮' : g }}
+        <div v-if="page === 'matrix'" class="game-nav" role="group" aria-label="玩法">
+          <button v-for="g in games" :key="g" :aria-pressed="game === g" @click="game = g">
+            {{ g }}
           </button>
         </div>
         <template v-if="page === 'overview'">
+          <p class="purpose">在本地查阅各玩法已收录的开奖或赛果，并试算、核对自己的组合。</p>
+          <section class="panel game-status" aria-label="各玩法收录状态">
+            <header class="rec-head">
+              <h2>收录状态</h2>
+              <span>没有快照的玩法显示未收录</span>
+            </header>
+            <ul>
+              <li v-for="item in catalog" :key="item.id" :data-game="item.id">
+                <span>{{ item.name }}</span>
+                <strong>{{ item.label }}</strong>
+              </li>
+            </ul>
+          </section>
           <div class="overview-title">
             <span>{{ today }}</span
-            >双色球 · 本地概览
+            >双色球 · 本地试算
           </div>
           <div class="overview-grid">
             <button class="panel" @click="go('matrix')">
@@ -318,20 +330,20 @@ window.addEventListener('hashchange', locationPage)
             </button>
             <button class="panel" @click="go('account')">
               <span><Star />我的收藏</span><strong>{{ collections.length }} 份</strong
-              ><small>查看本地方案</small>
+              ><small>查看本机收藏</small>
             </button>
             <button class="panel" @click="go('history')">
               <span><ClipboardList />核对记录</span><strong>{{ records.length }} 次</strong
-              ><small>查看历史战绩</small>
+              ><small>查看核对记录</small>
             </button>
             <button class="panel" @click="go('stats')">
-              <span><Database />最近中奖率</span
+              <span><Database />最近核对</span
               ><strong>{{ lastScore ? percent(lastScore.hits, lastScore.size) : '—' }}</strong
-              ><small>{{ lastScore ? '最近一次核对' : '尚无核对记录' }}</small>
+              ><small>{{ lastScore ? '最近一次本机核对' : '尚无核对记录' }}</small>
             </button>
           </div>
           <div class="overview-title">
-            <button class="link" @click="go('matrix')">进入矩阵<ArrowRight /></button>今日方案 · 示例
+            <button class="link" @click="go('matrix')">进入试算<ArrowRight /></button>试算示例
           </div>
         </template>
         <Presets
@@ -371,6 +383,18 @@ window.addEventListener('hashchange', locationPage)
             @check="check(activeRows, listTitle)"
           />
         </div>
+        <section v-if="page === 'stats'" class="panel game-status" aria-label="开奖统计收录状态">
+          <header class="rec-head">
+            <h2>已收录快照</h2>
+            <span>开奖统计只汇总已收录结果</span>
+          </header>
+          <ul>
+            <li v-for="item in catalog" :key="item.id" :data-game="item.id">
+              <span>{{ item.name }}</span>
+              <strong>{{ item.label }}</strong>
+            </li>
+          </ul>
+        </section>
         <Records
           v-if="page === 'account' || page === 'stats' || page === 'history'"
           :page="page"
@@ -394,7 +418,7 @@ window.addEventListener('hashchange', locationPage)
             ><button class="link" @click="go('matrix')">去选号<ArrowRight /></button
           ></template>
         </div>
-        <footer class="footnote">仅供组合试算与复盘，缩水会减少覆盖组合，不保证中奖。请理性购彩。</footer>
+        <footer class="footnote">仅供查阅与组合试算，不构成购彩建议；开奖和赛果以官方公告为准。</footer>
       </div>
     </main>
   </div>
@@ -432,7 +456,7 @@ window.addEventListener('hashchange', locationPage)
       <h3>1. 选择双色球号码</h3>
       <p>
         任选至少 6 个红球和 1
-        个蓝球。可以手动选择、粘贴号码，或将示例方案填入。随机选号会尽量保留当前所选数量。
+        个蓝球。可以手动选择、粘贴号码，或将试算示例填入。随机选号会尽量保留当前所选数量。
       </p>
       <h3>2. 设置票型和组数</h3>
       <p>单式每组 1 注，小复式每组 7 注，每注按 2 元试算。组数可填 1–100，组合不足时按实际数量生成。</p>
@@ -452,7 +476,7 @@ window.addEventListener('hashchange', locationPage)
         >和当期开奖公告为准。
       </p>
       <div class="notice">
-        <CircleCheck />本地版所有功能已开放。示例号码仅供试算，收藏和战绩仅保存在本机当前浏览器内。
+        <CircleCheck />试算示例只用于组合试算，不是开奖记录。收藏和核对仅保存在本机当前浏览器内。
       </div>
     </div>
     <CheckDraw

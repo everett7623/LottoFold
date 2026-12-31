@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+import { writeFileSync } from 'node:fs'
+import {
+  fileBytes,
+  indexPath,
+  readJson,
+  registry,
+  snapshotPath,
+  summarize,
+} from './lib/data.mjs'
+
+const games = registry.map((game) => {
+  const path = snapshotPath(game.id)
+  const snapshot = readJson(path)
+  return summarize(game, snapshot, fileBytes(path))
+})
+
+const index = {
+  version: 'empty-1',
+  games,
+}
+
+writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n')
+console.log('wrote ' + indexPath + ' (' + games.length + ' games)')
