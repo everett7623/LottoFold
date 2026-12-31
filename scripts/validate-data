@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+import { existsSync } from 'node:fs'
+import {
+  fileBytes,
+  indexPath,
+  listSnapshotFiles,
+  readJson,
+  registry,
+  snapshotPath,
+  summarize,
+  validateSnapshot,
+} from './lib/data.mjs'
+
+const errors = []
+
+if (!existsSync(indexPath)) {
+  console.error('缺少 data/index.json')
+  process.exit(1)
+}
+
+const index = readJson(indexPath)
+if (!index || !Array.isArray(index.games)) {
+  console.error('data/index.json 缺少 games 数组')
+  process.exit(1)
+}
+
+const seen = new Set()
+for (const game of registry) {
+  const row = index.games.find((item) => item.game === game.id)
+  if (!row) {
+    errors.push(game.id + '：索引中没有这一行')
+    continue
+  }
+  seen.add(game.id)
+  if (row.model !== game.model) errors.push(game.id + '：索引 model 与注册表不一致')
+  const path = snapshotPath(game.id)
+  if (row.status === 'ready' && !existsSync(path)) {
+    errors.push(game.id + '：status 为 ready，但缺少快照文件')
+    continue
+  }
+  if (!existsSync(path)) {
+    if (row.status !== 'empty' || row.recordCount !== 0) {
+      errors.push(game.id + '：没有快照文件时，索引须标记 empty 且 recordCount 为 0')
+    }
+    continue
+  }
+  const snapshot = readJson(path)
+  validateSnapshot(game, snapshot, errors)
+  const expected = summarize(game, snapshot, fileBytes(path))
+  for (const field of [
+    'model',
+    'status',
+    'recordCount',
+    'earliestKey',
+    'latestKey',
+    'date',
+    'dataVersion',
+    'cutoff',
+    'bytes',
+  ]) {
+    if (row[field] !== expected[field]) {
+      errors.push(game.id + '：索引 ' + field + ' 与快照不一致')
+    }
+  }
+  if (row.status === 'empty' && snapshot.records.length) {
+    errors.push(game.id + '：空快照不得带演示记录')
+  }
+}
+
+for (const row of index.games) {
+  if (!registry.some((game) => game.id === row.game)) {
+    errors.push((row.game || '?') + '：索引中有未注册的游戏')
+  }
+}
+
+for (const file of listSnapshotFiles()) {
+  const id = file.replace(/\.json$/, '')
+  if (!registry.some((game) => game.id === id)) errors.push(file + '：快照文件没有对应的注册游戏')
+}
+
+if (index.games.length !== registry.length) {
+  errors.push('索引游戏数量与注册表不一致')
+}
+
+if (errors.length) {
+  for (const error of errors) console.error(error)
+  process.exit(1)
+}
+
+console.log('数据校验通过：' + registry.length + ' 个游戏')

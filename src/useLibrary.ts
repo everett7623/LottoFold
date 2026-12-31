@@ -88,7 +88,7 @@ export function useLibrary() {
   }
   function record(name: string, rows: PickSet[], draw: PickSet, lucky: boolean) {
     const entry = { ...tag(), name, rows: rows.map(clone), draw: clone(draw), lucky }
-    history.update((data) => [entry, ...data], '已保存到战绩与复盘')
+    history.update((data) => [entry, ...data], '已保存到我的核对')
     return entry
   }
   return { collections, records, find, remove, save, record }

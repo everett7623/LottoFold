@@ -1,0 +1,113 @@
+{
+  "version": "empty-1",
+  "games": [
+    {
+      "game": "ssq",
+      "model": "lotto-period",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 194
+    },
+    {
+      "game": "dlt",
+      "model": "lotto-period",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 194
+    },
+    {
+      "game": "kl8",
+      "model": "lotto-period",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 194
+    },
+    {
+      "game": "fc3d",
+      "model": "lotto-period",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 195
+    },
+    {
+      "game": "pl3",
+      "model": "lotto-period",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 194
+    },
+    {
+      "game": "pl5",
+      "model": "lotto-period",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 194
+    },
+    {
+      "game": "jczq",
+      "model": "sport-match",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 194
+    },
+    {
+      "game": "jclq",
+      "model": "sport-match",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 194
+    },
+    {
+      "game": "sfc14",
+      "model": "sport-issue",
+      "status": "empty",
+      "recordCount": 0,
+      "earliestKey": null,
+      "latestKey": null,
+      "date": null,
+      "dataVersion": "empty",
+      "cutoff": null,
+      "bytes": 195
+    }
+  ]
+}

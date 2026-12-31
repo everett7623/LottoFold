@@ -76,7 +76,7 @@ function save() {
       <label class="checkbox"><input v-model="hitsOnly" type="checkbox" />只看中奖</label>
       <button v-if="!record" class="btn" @click="editDraw">重新输入</button>
       <button v-if="!record" class="btn primary" :disabled="saved" @click="save">
-        <Save />{{ saved ? '已保存' : '保存战绩' }}
+        <Save />{{ saved ? '已保存' : '保存核对' }}
       </button>
     </div>
     <div v-for="d in details.slice(0, limit)" :key="d.i" class="judged">

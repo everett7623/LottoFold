@@ -227,7 +227,7 @@ const inspection = computed(() => {
       </div>
     </section>
     <section class="panel st-panel">
-      <h2>红球形态分析</h2>
+      <h2>号码形态</h2>
       <dl v-if="inspection.pick" class="st-diagnosis">
         <div v-for="item in inspection.items" :key="item.title">
           <dt>
@@ -237,7 +237,7 @@ const inspection = computed(() => {
         </div>
       </dl>
       <p v-else class="st-note">填好一注号码后，这里会显示分析结果。</p>
-      <p class="st-note">仅描述号码排列特征，无法据此判断真实购买热度或预测中奖结果。</p>
+      <p class="st-note">仅描述可见的号码排列特征，不暗示下一期结果。</p>
     </section>
   </div>
 </template>
