@@ -1,0 +1,200 @@
+.st-panel {
+  container-type: inline-size;
+  padding: clamp(16px, 2.2vw, 26px);
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+.st-panel h2,
+.st-head,
+.st-actions,
+.st-foot,
+.st-error,
+.st-range {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.st-head,
+.st-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.st-panel h2 {
+  margin: 0;
+  line-height: 1.45;
+  font-size: 17px;
+  font-weight: 650;
+}
+.st-panel h2 svg {
+  color: var(--accent);
+}
+.st-actions {
+  flex-wrap: wrap;
+}
+.st-note,
+.st-field small,
+.st-diagnosis small {
+  font-size: 13px;
+  font-weight: 400;
+  color: #756f6f;
+  line-height: 1.65;
+}
+.st-note {
+  margin: 8px 0 0;
+}
+.st-grid,
+.st-entry {
+  display: grid;
+  gap: 21px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.st-grid {
+  margin-top: 18px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.st-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-content: end;
+  font-weight: 550;
+}
+.st-field small {
+  margin-left: 5px;
+}
+.st-field input,
+.st-field select {
+  font: inherit;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  padding: 0 12px;
+  height: 42px;
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #ded9d7;
+  border-radius: 8px;
+}
+.st-field select {
+  cursor: pointer;
+}
+.st-field input:focus,
+.st-field select:focus {
+  border-color: var(--accent);
+  outline: 3px solid #c9263212;
+}
+.st-range {
+  color: var(--muted);
+  font-weight: 400;
+}
+.st-range input {
+  color: var(--ink);
+}
+.st-error {
+  margin: 18px 0 0;
+  color: var(--accent);
+  line-height: 1.5;
+}
+.st-error svg {
+  flex-shrink: 0;
+}
+.st-foot {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+  color: #665f5e;
+}
+.st-foot strong {
+  font-size: 20px;
+  margin-left: 6px;
+  color: var(--ink);
+}
+.st-inspect {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(305px, 1fr);
+  align-items: start;
+}
+.st-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  min-height: 85px;
+  padding: 14px 4px;
+  background: #fbf9f8;
+  border-radius: 10px;
+}
+.st-preview .st-error {
+  margin: 0;
+}
+.st-entry {
+  grid-template-columns: minmax(0, 1fr) minmax(115px, 0.45fr);
+  gap: 14px;
+}
+.st-diagnosis {
+  margin: 10px 0 15px;
+}
+.st-diagnosis > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.st-diagnosis dd {
+  flex-shrink: 0;
+  max-width: 46%;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: right;
+}
+.st-diagnosis small {
+  display: block;
+  margin-top: 3px;
+}
+@container (max-width: 705px) {
+  .st-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@container (max-width: 448px) {
+  .st-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-foot .btn {
+    width: 100%;
+  }
+}
+@container (max-width: 358px) {
+  .st-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-preview .balls {
+    gap: 1cqi;
+  }
+  .st-preview .ball {
+    width: min(10.8cqi, 32px);
+    height: min(10.8cqi, 32px);
+    font-size: 13px;
+  }
+  .st-diagnosis > div {
+    align-items: start;
+  }
+  .st-field input,
+  .st-field select {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 1080px) {
+  .st-inspect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "lottofold",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "element-plus": "^2.11.5",
+    "lucide-vue-next": "^0.542.0",
+    "vue": "^3.5.20"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.4",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vue-tsc": "^3.0.6"
+  }
+}

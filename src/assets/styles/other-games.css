@@ -1,0 +1,209 @@
+.other-game {
+  padding: clamp(16px, 2vw, 26px);
+  color: var(--ink);
+  font-size: 14px;
+  container: other-game / inline-size;
+}
+.other-game h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0;
+  line-height: 1.45;
+}
+.other-game h2 svg {
+  color: var(--accent);
+}
+.other-game p,
+.other-game small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 400;
+  margin: 5px 0 0;
+}
+.og-head,
+.og-footer,
+.og-actions,
+.og-actions label,
+.og-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.og-head,
+.og-footer {
+  justify-content: space-between;
+}
+.og-actions,
+.og-actions label {
+  gap: 8px;
+}
+.og-actions label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.og-actions select {
+  appearance: auto;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 0 9px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  cursor: pointer;
+}
+.og-zones {
+  display: grid;
+  gap: 24px;
+  margin: 20px 0;
+  padding: 22px 0;
+  border-block: 1px solid var(--line);
+}
+.og-zone {
+  --og-color: var(--accent);
+}
+.og-blue {
+  --og-color: #3368d2;
+}
+.og-label {
+  margin-bottom: 12px;
+  gap: 9px;
+}
+.og-label strong {
+  font-size: 15px;
+}
+.og-label span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.og-label b,
+.og-ticket strong,
+.og-summary strong {
+  color: var(--og-color, var(--accent));
+}
+.og-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 10px;
+}
+.og-options button {
+  font-size: 14px;
+  height: 40px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  cursor: pointer;
+}
+.og-options button:hover {
+  border-color: var(--og-color);
+  color: var(--og-color);
+}
+.og-options button[aria-pressed='true'] {
+  color: white;
+  border-color: var(--og-color);
+  background: var(--og-color);
+}
+.og-sport {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 244px), 1fr));
+  gap: 14px 28px;
+}
+.og-digits {
+  gap: 16px;
+}
+.og-digits .og-zone,
+.og-sport .og-zone {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.og-digits .og-label,
+.og-sport .og-label {
+  margin: 0;
+}
+.og-sport .og-label {
+  min-width: 54px;
+}
+.og-sport .og-label strong {
+  font-size: 14px;
+}
+.og-digits .og-options {
+  grid-template-columns: repeat(10, minmax(0, 48px));
+  flex: 1;
+}
+.og-sport .og-options {
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: 1fr;
+  flex: 1;
+}
+.og-summary strong {
+  font-size: 21px;
+  margin-inline: 4px;
+}
+.og-result {
+  margin-top: 18px;
+}
+.og-result .og-head {
+  margin-bottom: 16px;
+}
+.og-ticket {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.og-ticket span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.og-ticket strong {
+  word-spacing: 6px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.og-ticket b {
+  color: #3368d2;
+  white-space: nowrap;
+}
+.og-ticket .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+@container other-game (max-width: 530px) {
+  .og-zones {
+    margin: 16px 0;
+    padding: 16px 0;
+  }
+  .og-options {
+    grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+    gap: 7px;
+  }
+  .og-options button {
+    height: 37px;
+  }
+  .og-digits .og-options {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .og-sport .og-options {
+    grid-template-columns: none;
+  }
+  .og-ticket {
+    gap: 6px;
+    grid-template-columns: 22px 1fr auto;
+  }
+  .og-ticket strong {
+    font-size: 14px;
+    word-spacing: 2px;
+  }
+}
